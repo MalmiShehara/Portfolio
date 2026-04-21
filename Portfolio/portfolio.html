@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shehara Fonseka |Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* --- GENERAL STYLES --- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;transition:all 0.4s ease;}
+
+/* 🔥 DARK PURPLE + GOLD LUXURY THEME */
+body{background:linear-gradient(135deg,#0f0a1f,#1a0f3d,#2a1459);color:#e5e7eb;overflow-x:hidden;}
+
+/* --- DARK MODE --- */
+body.dark-mode{background:#070512;color:#e5e7eb;}
+
+/* --- NAVBAR --- */
+nav{display:flex;justify-content:space-between;align-items:center;padding:25px 8%;position:sticky;top:0;background:rgba(15,10,31,0.85);backdrop-filter:blur(12px);z-index:1000;border-bottom:1px solid rgba(251,191,36,0.2);} 
+nav .logo{font-size:26px;font-weight:700;background:linear-gradient(90deg,#6d28d9,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+nav ul{display:flex;gap:20px;list-style:none;}
+nav ul li a{text-decoration:none;color:#e5e7eb;font-weight:500;}
+nav ul li a:hover{color:#fbbf24;}
+
+.nav-toggle{margin-left:20px;padding:8px 12px;border:none;border-radius:20px;background:linear-gradient(90deg,#6d28d9,#fbbf24);color:white;cursor:pointer;}
+
+/* --- HERO --- */
+.hero{display:flex;align-items:center;justify-content:space-between;padding:100px 8%;flex-wrap:wrap;position:relative;}
+.hero::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,#6d28d9,#fbbf24);border-radius:50%;top:-100px;right:-150px;opacity:0.15;animation:float 6s ease-in-out infinite alternate;}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(20px);}}
+
+.hero-text h1{font-size:54px;margin-bottom:10px;background:linear-gradient(90deg,#6d28d9,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-text h2{font-size:22px;color:#d1d5db;margin-bottom:20px;}
+.hero-text p{line-height:1.6;color:#d1d5db;margin-bottom:30px;}
+
+.btn{padding:14px 30px;border:none;border-radius:30px;background:linear-gradient(90deg,#6d28d9,#fbbf24);color:white;cursor:pointer;font-size:16px;box-shadow:0 8px 20px rgba(251,191,36,0.4);} 
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(251,191,36,0.6);} 
+
+
+.hero-img {
+  width: 250px;
+  height: 250px;
+  border-radius: 100%;
+  overflow: hidden; /* makes it a circle */
+  margin-left: 500px; /* move right (adjust as needed) */
+  object-position: center; /* choose which part to show */
+}
+
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills circle nicely */
+}
+
+
+/* --- SECTIONS --- */
+section{padding:80px 8%;}
+.section-title{font-size:34px;margin-bottom:40px;position:relative;}
+.section-title::after{content:'';width:60px;height:4px;background:linear-gradient(90deg,#6d28d9,#fbbf24);display:block;margin-top:10px;border-radius:2px;}
+
+/* --- BOXES --- */
+.about-box,.contact-box,.skill-box,.card{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border:1px solid rgba(251,191,36,0.15);box-shadow:0 10px 30px rgba(0,0,0,0.5);} 
+
+/* --- PROJECTS --- */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;}
+.card{padding:25px;border-radius:25px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;}
+.card::before{content:'';position:absolute;width:100%;height:5px;background:linear-gradient(90deg,#6d28d9,#fbbf24);top:0;left:0;}
+.card:hover{transform:translateY(-10px) scale(1.03);} 
+.card h3{margin-bottom:12px;color:#f9fafb;}
+.card p{font-size:14px;color:#d1d5db;margin-bottom:18px;flex-grow:1;}
+
+.card .button-container button{border:none;background:linear-gradient(90deg,#6d28d9,#fbbf24);color:white;padding:10px 20px;border-radius:20px;cursor:pointer;}
+
+/* --- SKILLS --- */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;}
+.skill-box{padding:25px;border-radius:20px;text-align:center;font-weight:600;color:#f9fafb;}
+
+/* --- CONTACT --- */
+.contact-box{display:flex;flex-direction:column;gap:15px;padding:35px;border-radius:25px;}
+.contact-box input, .contact-box textarea{padding:13px;border-radius:10px;border:1px solid rgba(251,191,36,0.3);background:transparent;color:white;}
+.contact-box button{align-self:flex-start;}
+
+/* --- FOOTER --- */
+footer{text-align:center;padding:40px;color:#9ca3af;}
+
+/* --- ANIMATIONS --- */
+.reveal{opacity:0;transform:translateY(40px);}
+.reveal.active{opacity:1;transform:translateY(0);} 
+
+/* --- RESPONSIVE --- */
+@media(max-width:768px){.hero{flex-direction:column;text-align:center;gap:40px;}.hero-text h1{font-size:38px;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Malmi Shehara</div>
+  <div style="display:flex;align-items:center;">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleDarkMode()">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text reveal">
+    <h1>Hi, I'm Malmi</h1>
+    <h2 id="typing-text"></h2>
+    <p>I create elegant and luxury web designs and develop interactive websites. I specialize in UI/UX design, frontend development, and responsive modern websites.</p>
+    <button class="btn" onclick="scrollToProjects()">Explore My Work</button>
+  </div>
+  <div>
+    <a href="C.E.M.S.FONSEKA - CV.pdf" target="_blank" class="btn">Download My CV</a>
+  </div>
+  <div class="hero-img reveal">
+  <img src="a.jpg" alt="Malmi">
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-box" style="text-align: justify;">
+   I am a passionate and driven third-year Information Technology undergraduate at Saegis Campus, with a strong interest in software development, system design,
+   web technologies, and database management. I enjoy transforming innovative ideas into practical digital solutions that solve real-world problems.I am particularly 
+   interested in UI/UX design, software quality assurance,and secure system development, with a growing focus on cloud security and modern encryption techniques.
+   Passionate about building secure, user-friendly, and scalable systems. Seeking an internship opportunity to enhance technical expertise and gain industry experience.
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+  <h2 class="section-title">My Projects</h2>
+  <div class="projects">
+
+    <div class="card">
+      <h3>Emoza UI/UX Design</h3>
+      <p>Designed a mental health app prototype with mood tracking and support features. Created interactive prototypes and user-friendly interfaces using Figma</p>
+      <div class="button-container">
+      <button onclick="window.open('link')">View Project</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Pharmacy Management System</h3>
+      <p>A complete web-based system using HTML, CSS, JavaScript, and PHP to manage medicines and customer records.</p>
+      <div class="button-container">
+      <button onclick="window.open('link')">View Project</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>React Tic Tac Toe Game</h3>
+      <p>An interactive two-player game built in React JS with a modern UI and animations.</p>
+      <div class="button-container">
+      <button onclick="window.open('https://github.com/MalmiShehara/Tic-Tac-Toe-Game')">View Project</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>QR Code Generator</h3>
+      <p>Use free QR Code Generator API can make QR Code of any Text or Link.</p>
+      <div class="button-container">
+      <button onclick="window.open('https://github.com/MalmiShehara/QR-Code-Generator')">View Project</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Digital Marketing Agency Landing Page</h3>
+      <p>Designed a visually engaging, responsive landing page with smooth navigation, interactive animations, and light/dark mode.</p>
+      <div class="button-container">
+      <button onclick="window.open('https://github.com/MalmiShehara/landing-page-')">View Project</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Contact Form</h3>
+      <p>Designed a clean and responsive contact form that receives user enquiries directly to my email without backend setup.</p>
+      <div class="button-container">
+      <button onclick="window.open('https://github.com/MalmiShehara/Contact-Form')">View Project</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Text-to-Speech Converter</h3>
+      <p>Converts written text into natural-sounding speech with multiple voice options.</p>
+      <div class="button-container">
+      <button onclick="window.open('https://github.com/MalmiShehara/Text-To-Voice-Converter')">View Project</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Weather Web Application</h3>
+      <p>Clean, user-friendly weather app with city search, real-time weather details, and error handling.</p>
+      <div class="button-container">
+      <button onclick="window.open('https://github.com/MalmiShehara/Weather-App')">View Project</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+  <h2 class="section-title">My Skills</h2>
+  <div class="skills">
+    <div class="skill-box">HTML</div>
+    <div class="skill-box">CSS</div>
+    <div class="skill-box">JavaScript</div>
+    <div class="skill-box">Bootstrap</div>
+    <div class="skill-box">UI/UX Design</div>
+    <div class="skill-box">Figma</div>
+    <div class="skill-box">Git & GitHub</div>
+    <div class="skill-box">React JS (Basic)</div>
+    <div class="skill-box">MySQL & MongoDB (Basic)</div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="reveal">
+  <h2 class="section-title">Certificates</h2>
+  <div class="projects">
+
+    <div class="card">
+      <h3> Introduction to Cyber Security</h3>
+      <p>“Earned certification from SkillUp by Simplilearn, developing core skills in cybersecurity fundamentals, including threat analysis, network security, and data protection practices.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://simpli-web.app.link/e/upcFB7Uw71b')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Introduction to Cloud Computing</h3>
+      <p>“Earned certification from SkillUp by Simplilearn, developing essential skills in cloud architecture, service models, deployment strategies, and modern cloud-based solutions.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://simpli-web.app.link/e/nPzyxdsVb2b')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> Introduction to C </h3>
+      <p>“Earned certification from SoloLearn, showcasing proficiency in core programming concepts, including data types, control flow, functions, and hands-on coding practices.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://www.sololearn.com/certificates/CC-ZB9WQCOM')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> Hackathon </h3>
+      <p>“Participating in Saegis Code Pulse 2024, organized by the ICT Club of our campus”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://www.linkedin.com/posts/shehara-fonseka-32b6062b1_saegis-ict-hackathon-activity-7383491676172083200-rxKD?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEsEwlMBYCf2Wbu2CsnDp2S3jm9_9PrmJ0E')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> Introduction to Java </h3>
+      <p>“Earned certification from SoloLearn, showcasing proficiency in core Java concepts such as object-oriented programming, data types, control structures, and hands-on coding skills.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://www.sololearn.com/certificates/CC-4OKTDL2P')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> Ethical Hacking: Post-Exploitation </h3>
+      <p>“Earned certification from Udemy, developing skills in advanced penetration testing techniques including privilege escalation, persistence mechanisms, data exfiltration, and system compromise analysis.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://www.udemy.com/certificate/UC-1c95164b-247d-4cd7-b30e-5681add59313/')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> Ethical Hacking: Hacker Methodology </h3>
+      <p>“Earned certification from Udemy, developing knowledge of penetration testing frameworks and methodologies, covering reconnaissance, vulnerability analysis, exploitation, and documentation of security findings.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://www.udemy.com/certificate/UC-2338a0fb-83ef-40bf-8cf0-2e3bd54fa709/')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> Filmora Video Editing </h3>
+      <p>“Earned certification from Udemy, developing hands-on experience in video production, including editing techniques, visual effects, audio enhancement, and creating engaging multimedia content.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://www.udemy.com/certificate/UC-31a4ab7d-a217-445f-8456-34898fd4b161/')">View Certificate</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> UX Design Process </h3>
+      <p>“Earned certification in Start the UX Design Process: Empathize, Define, and Ideate from Google, developing skills in user research, problem definition, and ideation techniques for effective UX design.”</p>
+      <div class="button-container">
+        <button onclick="window.open('https://www.coursera.org/account/accomplishments/verify/9BX74RM3122K?utm_source=ln&utm_medium=certificate&utm_content=cert_image&utm_campaign=pdf_header_button&utm_product=course')">View Certificate</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <h2 class="section-title">Contact Me</h2>
+  <div class="contact-box">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button class="btn">Send Message</button>
+  </div>
+</section>
+
+<footer>
+  © Shehara Fonseka | Portfolio
+</footer>
+
+<script>
+function scrollToProjects(){
+  document.getElementById("projects").scrollIntoView({behavior:"smooth"});
+}
+window.addEventListener("scroll", reveal);
+function reveal(){
+  let reveals = document.querySelectorAll(".reveal");
+  for(let i=0;i<reveals.length;i++){
+    let windowHeight = window.innerHeight;
+    let elementTop = reveals[i].getBoundingClientRect().top;
+    let elementVisible = 150;
+    if(elementTop < windowHeight - elementVisible){
+      reveals[i].classList.add("active");
+    }
+  }
+}
+function toggleDarkMode(){
+  document.body.classList.toggle("dark-mode");
+}
+const typingText = "Creative UI/UX Designer & Web Developer";
+const typingElement = document.getElementById("typing-text");
+let index = 0;
+function typeEffect(){
+  if(index < typingText.length){
+    typingElement.innerHTML += typingText.charAt(index);
+    index++;
+    setTimeout(typeEffect,70);
+  }
+}
+typeEffect();
+</script>
+
+</body>
+</html>
